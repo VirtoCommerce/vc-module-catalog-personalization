@@ -13,7 +13,7 @@ for (const [blade, entityType] of [
 ] as const) {
   registerExternalWidget({
     id: `PersonalizationTags${entityType}`,
-    title: "Tags",
+    title: "PERSONALIZATION.TAGS.TITLE",
     component: markRaw(defineComponent({ name: `PersonalizationTags${entityType}Widget`, setup: () => () => h(TagsWidget, { entityType }) })),
     targetBlades: [blade],
   });
@@ -23,7 +23,7 @@ for (const [blade, entityType] of [
 // (legacy settingsDetail widget); the blade keeps the chosen group in its query (?group=Personalization|General)
 registerExternalWidget({
   id: "PersonalizationOutlinesSync",
-  title: "Synchronize outlines",
+  title: "PERSONALIZATION.SYNC.TITLE",
   component: markRaw(OutlinesSyncWidget),
   targetBlades: ["PlatformSettings"],
   isVisible: (blade) => /^Personalization(\||$)/.test(blade?.query?.group ?? ""),
