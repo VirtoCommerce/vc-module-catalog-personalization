@@ -1,7 +1,7 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, registerExternalWidget } from "@vc-shell/framework";
-import { defineComponent, h, markRaw } from "vue";
+import { markRaw } from "vue";
 import TagsWidget from "./components/TagsWidget.vue";
 import OutlinesSyncWidget from "./components/OutlinesSyncWidget.vue";
 import "./styles.scss";
@@ -14,7 +14,8 @@ for (const [blade, entityType] of [
   registerExternalWidget({
     id: `PersonalizationTags${entityType}`,
     title: "PERSONALIZATION.TAGS.TITLE",
-    component: markRaw(defineComponent({ name: `PersonalizationTags${entityType}Widget`, setup: () => () => h(TagsWidget, { entityType }) })),
+    component: markRaw(TagsWidget),
+    props: { entityType },
     targetBlades: [blade],
   });
 }
