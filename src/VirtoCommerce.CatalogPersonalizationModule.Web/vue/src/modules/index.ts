@@ -1,7 +1,7 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, registerExternalWidget } from "@vc-shell/framework";
-import { defineComponent, h, markRaw } from "vue";
+import { markRaw } from "vue";
 import TagsWidget from "./components/TagsWidget.vue";
 import OutlinesSyncWidget from "./components/OutlinesSyncWidget.vue";
 import "./styles.scss";
@@ -13,8 +13,9 @@ for (const [blade, entityType] of [
 ] as const) {
   registerExternalWidget({
     id: `PersonalizationTags${entityType}`,
-    title: "Tags",
-    component: markRaw(defineComponent({ name: `PersonalizationTags${entityType}Widget`, setup: () => () => h(TagsWidget, { entityType }) })),
+    title: "PERSONALIZATION.TAGS.TITLE",
+    component: markRaw(TagsWidget),
+    props: { entityType },
     targetBlades: [blade],
   });
 }
@@ -23,7 +24,7 @@ for (const [blade, entityType] of [
 // (legacy settingsDetail widget); the blade keeps the chosen group in its query (?group=Personalization|General)
 registerExternalWidget({
   id: "PersonalizationOutlinesSync",
-  title: "Synchronize outlines",
+  title: "PERSONALIZATION.SYNC.TITLE",
   component: markRaw(OutlinesSyncWidget),
   targetBlades: ["PlatformSettings"],
   isVisible: (blade) => /^Personalization(\||$)/.test(blade?.query?.group ?? ""),
