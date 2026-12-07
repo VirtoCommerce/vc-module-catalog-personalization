@@ -25,14 +25,12 @@
           >
             {{ row.tag === "__any" ? $t("PERSONALIZATION.TAGS.ANY") : row.tag }}
           </VcCheckbox>
-          <div class="tw-inline-flex">
-            <VcStatus
-              v-if="row.inherited"
-              variant="info"
-            >
-              {{ $t(assigned.includes(row.tag) ? "PERSONALIZATION.TAGS.ALSO_INHERITED" : "PERSONALIZATION.TAGS.INHERITED") }}
-            </VcStatus>
-          </div>
+          <VcStatus
+            v-if="row.inherited"
+            variant="info"
+          >
+            {{ $t(assigned.includes(row.tag) ? "PERSONALIZATION.TAGS.ALSO_INHERITED" : "PERSONALIZATION.TAGS.INHERITED") }}
+          </VcStatus>
         </div>
         <div
           v-if="!rows.length"
